@@ -1,0 +1,60 @@
+---
+description: Main development rules for Calendar AI MCP
+alwaysApply: true
+---
+
+# Calendar AI MCP
+
+## Project Overview
+This project is an AI-powered Calendar MCP server built with Python.
+It integrates with Google Calendar and exposes calendar operations through the Model Context Protocol.
+
+## Technology Stack
+
+- Python 3.12+
+- uv for dependency and environment management
+- MCP Python SDK
+- Google Calendar API
+- Google OAuth 2.0
+- python-dotenv
+
+## Architecture
+
+- client/: Handles communication with Google Calendar.
+- server/: Implements the MCP server and exposes tools.
+- server/tools/: Contains individual MCP tool implementations.
+- credentials/: Stores local OAuth credentials and tokens.
+
+## Development Rules
+
+1. Always use uv for Python package management.
+3. Use type hints throughout the codebase.
+4. Write asynchronous functions where appropriate.
+5. Keep Google Calendar API logic inside the client layer.
+6. Keep MCP tool definitions inside the server layer.
+7. Keep individual tools modular and independent.
+8. Use environment variables for configuration.
+9. Never hardcode API keys, secrets, or tokens.
+10. Follow PEP 8 conventions.
+
+## MCP Development
+
+- Use the official Python MCP SDK.
+- Keep tool descriptions clear and informative.
+- Validate tool arguments.
+- Handle API errors gracefully.
+- Return structured responses where appropriate.
+- Never expose OAuth tokens to MCP clients.
+
+## Security
+
+- Never commit credentials.
+- Never log access tokens or refresh tokens.
+- Keep credentials outside publicly accessible resources.
+- Use .env for environment-specific configuration.
+
+## Dependencies
+
+- Add dependencies using uv add.
+- Add development dependencies using uv add --dev.
+- Run the project using uv run.
